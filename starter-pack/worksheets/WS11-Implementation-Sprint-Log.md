@@ -1,34 +1,34 @@
-## WS11 — Implementation Sprint Log
-- **Worksheet Number**: WS11
-- **Title**: Sprint Log Implementasi (Kontribusi & Progres Fitur)
-- **Learning Moment**: Build
-- **Purpose**: Merekam progres implementasi per fitur dan kontribusi individu untuk verifikasi asesmen.
-- **Related Learning Outcome**: CPMK-01, CPMK-14; Sub-CPMK S-03.1 (I), S-14.1 (I); SFIA PROG L1.
-- **Related Deliverable**: D3; bukti kontribusi individu (supporting evidence).
-- **Related Module**: M07, M09.
-- **Estimated Duration**: Berkelanjutan Minggu 10–12 (update tiap sprint mingguan).
-- **Ringkas**: Sprint log adalah catatan jujur progres: fitur mana selesai, siapa mengerjakan, apa hambatan. Menjadi dasar verifikasi kontribusi individu (anti-free-rider).
+# **LEMBAR KERJA MAHASISWA: WS11**
 
-### Activity
-1. Setiap sprint mingguan, update status fitur (sesuai WS09).
-2. Catat siapa yang mengerjakan apa dan kapan (contribution evidence).
-3. Catat hambatan teknis & bagaimana diatasi (masuk decision log bila keputusan besar).
-4. Review bersama dosen pada checkpoint mingguan.
+## **IMPLEMENTATION SPRINT LOG & PROGRESS TRACKING**
 
-### Workspace
-| Sprint (Minggu) | Fitur yang Dikerjakan | PIC | Status | Hambatan | Solusi |
-|---|---|---|---|---|---|
-| 9 | | | | | |
-| 10 | | | | | |
-| 11 | | | | | |
-| 12 | | | | | |
+* **Mata Kuliah**: Konsep Sistem Informasi (KSI)  
+* **Kerangka Kerja**: Project-Based Learning (PBL) Level 1 — Fase 5 (Build)  
+* **Fase Learning Spine**: **Fase 5 — Build: Implementation Sprint**  
+* **Peran Phase Lead**: **Mahasiswa A (Phase Lead 5 — Build)**  
+* **Keterkaitan Artefak**: Pendukung **Deliverable D3 (TPL-03)** & **TPL-09 (Meeting Log)**
 
-### Reflection
-- Kontribusi apa yang paling berarti dari saya pada sprint ini?
-- Bagaimana saya membantu anggota lain / memanfaatkan bantuan mereka?
+---
 
-### Checklist
-- [ ] Sprint log diupdate minimal 1×/minggu
-- [ ] Kontribusi per anggota tercatat
-- [ ] Hambatan & solusi terdokumentasi
-- [ ] Menjadi bukti kontribusi individu di D4
+### **1\. IDENTITAS KELOMPOK**
+
+* **Nama Kelompok / Kelas**: Petarung Hadal  
+* **Objek UMKM Mitra**: Kafe Basabasi
+
+---
+
+### **2\. REKAPITULASI PROGRES IMPLEMENTASI SPRINT MINGGUAN**
+
+| Minggu / Sprint | Target Fitur / Modul | PIC Anggota | Status Progres (%) | Kendala Teknis Yang Dihadapi | Tindakan Solusi / Resolusi |
+| :---: | :---- | :---- | :---: | :---- | :---- |
+| **M9 / Sprint 1** | Setup File JSON & Menu CLI | Mahasiswa A | 100% | File JSON korupsi saat di-write. | Menggunakan fungsi `json.dump()` dengan indentasi rapi. |
+| **M10 / Sprint 2** | Transaksi Kasir & Update Stok | Mahasiswa B | 85% | Stok bernilai minus jika dibeli banyak. | Menambahkan validator `IF stok >= qty_beli`. |
+| **M11 / Sprint 3** | Exception Handling & Critique Fix | Mahasiswa C | 90% | Format cetak konsol berantakan. | Menggunakan format string `f-string` dengan lebar kolom tetap. |
+| **M12 / Sprint 4** | Laporan Omzet & Validasi UAT | Mahasiswa D | 100% | Pembacaan timestamp JSON eror. | Menggunakan modul standar `datetime` Python. |
+
+---
+
+### **3\. LEMBAR PENGESAHAN SPRINT LOG**
+
+* **Phase Lead 5 (Build)**: Nayla Ayudya Putri  (NIM: 2638016052\)  
+* **Tanggal Diverifikasi**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_

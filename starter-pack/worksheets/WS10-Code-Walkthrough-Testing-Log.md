@@ -1,35 +1,57 @@
-## WS10 — Code Walkthrough & Testing Log
-- **Worksheet Number**: WS10
-- **Title**: Code Walkthrough & Catatan Pengujian
-- **Learning Moment**: Build
-- **Purpose**: Menjelaskan setiap bagian kode dan mendokumentasikan hasil uji secara jujur.
-- **Related Learning Outcome**: CPMK-01; Sub-CPMK S-03.1 (I); SFIA PROG L1.
-- **Related Deliverable**: D3 (Tested Solution Prototype).
-- **Related Module**: M07, M08.
-- **Estimated Duration**: Berkelanjutan Minggu 9–12 (setiap checkpoint).
-- **Ringkas**: Code walkthrough wajib: mahasiswa menjelaskan bagian kode termasuk yang terbantu AI. Uji dicatat: kasus, hasil, perbaikan.
+# **LEMBAR KERJA MAHASISWA: WS10**
 
-### Activity
-1. Jalankan setiap fitur dan catat hasilnya pada tabel uji.
-2. Lakukan walkthrough kode bersama dosen: jelaskan alur, variabel, dan keputusan.
-3. Catat perbaikan yang dilakukan setelah uji.
-4. Siapkan kode + log uji untuk Gate 2.
+## **CODE WALKTHROUGH & INTERNAL TESTING LOG**
 
-### Workspace
-**Log uji**:
-| Kasus Uji | Input | Output yang Diharapkan | Output Aktual | Status (Lulus/Gagal) | Perbaikan |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+* **Mata Kuliah**: Konsep Sistem Informasi (KSI)  
+* **Kerangka Kerja**: Project-Based Learning (PBL) Level 1 — Fase 5 (Build)  
+* **Fase Learning Spine**: **Fase 5 — Build: Testing & Verification**  
+* **Peran Phase Lead**: **Mahasiswa A (Phase Lead 5 — Build)**  
+* **Keterkaitan Artefak**: Pendukung **Deliverable D3 (TPL-03)** & Persiapan **Gate 2 Code Walkthrough**
 
-**Catatan walkthrough** (bagian yang dibantu AI & penjelasan mahasiswa): _
+---
 
-### Reflection
-- Bagian kode mana yang paling saya kuasai? Mana yang masih perlu belajar?
-- Apa yang saya pelajari dari kesalahan (bug) yang terjadi?
+### **1\. IDENTITAS KELOMPOK**
 
-### Checklist
-- [ ] Setiap fitur diuji dan dicatat
-- [ ] Walkthrough kode dilakukan per individu
-- [ ] Perbaikan setelah uji terdokumentasi
-- [ ] Kode + log uji siap Gate 2
+* **Nama Kelompok / Kelas**: Petarung Handal  
+* **Objek UMKM Mitra**: Kafe Basabasi
+
+---
+
+### **2\. MATRIKS LOG PENGUJIANKASUS UJI INTERNAL (INTERNAL TEST CASES LOG)**
+
+Petunjuk: Catat setiap pengujian internal yang dilakukan oleh tim sebelum kunjungan ke lokasi mitra.
+
+| ID Uji | Nama Modul / Fitur | Input Uji Mandiri | Hasil Yang Diharapkan | Hasil Aktual Eksekusi | Status (Lulus / Gagal) | Tindakan Perbaikan (Jika Gagal) |
+| :---: | :---- | :---- | :---- | :---- | :---: | :---- |
+| **TC-01** | Modul POS / Input Kode | Input kode barang `KOP-01` valid | Nama barang & harga muncul presisi | Sesuai harapan | **LULUS** | Tidak ada. |
+| **TC-02** | Modul POS / Validation | Input kode barang `X99` tidak ada | Pesan "Kode barang tidak ditemukan" | Program crash KeyError | **GAGAL** | Menambahkan pengecekan `IF code IN data`. |
+| **TC-03** | Modul POS / Error Qty | Input kuantitas `ABC` (string) | Pesan "Input harus berupa angka" | Program crash ValueError | **GAGAL** | Menambahkan penanganan `try-except ValueError`. |
+| **TC-04** | Modul Stok / Auto Update | Beli `KOP-01` qty `5` (stok `50`) | Stok di `inventory.json` jadi `45` | Stok berkurang jadi 45 | **LULUS** | Tidak ada. |
+| **TC-05** | Modul Bayar / Kembalian | Total `Rp 15.000`, bayar `Rp 20.000` | Kembalian `Rp 5.000` | Kembalian Rp 5.000 | **LULUS** | Tidak ada. |
+
+---
+
+### **3\. LEMBAR CODE WALKTHROUGH INDIVIDU (LEMBAR PENALARAN KODE)**
+
+Setiap anggota tim wajib memilih 1 fungsi/modul utama yang ditulis dan menjelaskan penalaran kodenya secara mandiri:
+
+```
++-----------------------------------------------------------------------------------+
+| ANGGOTA 1: [Nama Mahasiswa / NIM]                                                 |
++-----------------------------------------------------------------------------------+
+| Modul Yang Ditulis: MOD-02 (pos_module.py - Fungsi Hitung Kembalian)              |
+| Penjelasan Logika Baris Kode Utama:                                               |
+| - Baris 12-15: Membaca total belanjaan dari list keranjang sementara.            |
+| - Baris 18: Melakukan perulangan WHILE untuk meminta input uang_bayar.            |
+| - Baris 21: Memeriksa kondisi IF uang_bayar < total_belanja. Jika kurang,          |
+|   menampilkan pesan error dan mengulang input.                                    |
+| - Baris 25: Jika cukup, menghitung kembalian = uang_bayar - total_belanja.        |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+### **4\. LEMBAR PENGESAHAN WS10**
+
+* **Phase Lead 5**: Nayla Ayudya Putri \| **Tanggal**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
+* **Catatan Dosen Pengampu**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
