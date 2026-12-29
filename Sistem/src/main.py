@@ -22,6 +22,7 @@ Catat pemakaian template dan bantuan AI pada TPL-07.
 
 import datastore as ds
 import ui
+from datetime import datetime
 
 
 # ===========================================================================
@@ -30,7 +31,31 @@ import ui
 # Satu baris per tabel. Kolom pertama WAJIB "id".
 # Contoh di bawah hanya penanda tempat. Ganti sesuai desain kalian.
 
-ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
+ds.siapkan_tabel("data_pegawai", ["id", "nama", "role"])
+ds.siapkan_tabel("data_kehadiran", ["id", "nama","hadir", "role", "tanggal", "jam"])
+ds.siapkan_tabel("data_izin", ["id", "nama","role", "alasan", "tanggal"])
+ds.siapkan_tabel("data_pulang", ["id", "nama","role", "mulai", "selesai"])
+ds.siapkan_tabel("data_shift", ["id", "Shift", "jam"])
+
+def isi_data_pegawai():
+    if not ds.semua("data_pegawai"):
+        ds.tambah("data_pegawai", { "nama": "Jakara", "role": "pj"})
+        ds.tambah("data_pegawai", { "nama": "Hilman", "role": "Pegawai"})
+        ds.tambah("data_pegawai", { "nama": "Taufik", "role": "Pegawai"})
+        ds.tambah("data_pegawai", { "nama": "Fuad", "role": "Pegawai"})
+        ds.tambah("data_pegawai", { "nama": "Riza", "role": "Pegawai"})
+        ds.tambah("data_pegawai", { "nama": "Abidzar", "role": "Pegawai"})
+        ds.tambah("data_pegawai", { "nama": "Adit", "role": "Pegawai"})
+isi_data_pegawai()
+
+def isi_data_shift():
+    if not ds.semua("data_shift"):
+        ds.tambah("data_shift", { "Shift": "Shift 1", "jam": "08.50 - 16.00" })
+        ds.tambah("data_shift", { "Shift": "Shift 2", "jam": "11.50 - 19.00" })
+        ds.tambah("data_shift", { "Shift": "Shift 3", "jam": "15.50 - 23.00" })
+        ds.tambah("data_shift", { "Shift": "Shift 4", "jam": "18.50 - 02.00" })
+isi_data_shift()
+
 # ds.siapkan_tabel("tabel_kedua", ["id", "...", "..."])     # tambah bila perlu
 
 
@@ -45,40 +70,57 @@ ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
 #   d. Simpan    : tulis ke CSV                    (ds.tambah / ds.ubah / ds.hapus)
 #   e. Output    : tampilkan hasil                 (ui.sukses / ui.tampilkan_tabel)
 
-def fitur_1():
-    """TODO TIM: ganti nama dan isi fungsi ini.
+def fitur_presensi():
+    ui.judul("PRESENSI")
+    ui.tampilkan_tabel(ds.semua("data_shift"), ["id", "Shift", "jam"])
 
-    Tuliskan di sini (dari D2/WS07):
-      - User story  :
-      - Input       :
-      - Proses      :
-      - Output      :
-      - Storage     :
-      - Control     :
-    """
-    ui.judul("FITUR 1")
-    ui.info("Fitur ini belum dibuat oleh tim.")
+    id_shift = ui.input_angka("Pilih shift (id): ")
+
+
+
+
+
+
+
 
 
 # ===========================================================================
 # 3. SUSUN MENU                                             <- TODO TIM
 # ===========================================================================
 
-def susun_menu():
+def susun_menu_pegawai(data_pegawai):
     # Lihat/Tambah/Cari/Ubah/Hapus siap pakai untuk satu tabel.
     # kolom_angka = kolom yang isinya bilangan bulat (otomatis divalidasi).
     menu = {}
-    menu["Fitur 1 (ganti nama menu)"] = fitur_1
-    menu.update(ui.buat_menu_crud("data_utama", kolom_angka=["jumlah"]))
+    menu["Melakukan Presensi"] = fitur_presensi
+    menu["Melakukan Izin Kerja"] = fitur_izin_kerja
+    menu["Kembali ke Menu Utama"] = fitur_kembali
+    menu.update(ui.buat_menu_crud("data_pegawai", kolom_angka=["jumlah"]))
     return menu
 
+def susun_menu_pj(data_pegawai):
+    menu = {}
+    menu["Melihat Data Presensi"] = fitur_lihat_data_presensi
+    menu["Melihat Data Izin Kerja"] = fitur_lihat_data_izin_kerja
+    menu["Kembali ke Menu Utama"] = lambda: None
+    return menu
 
 # ===========================================================================
-# PROGRAM UTAMA (tidak perlu diubah)
+# PROGRAM UTAMA (perlu diubah)
 # ===========================================================================
 
-def main():
-    ui.jalankan_menu("NAMA PROGRAM TIM", susun_menu())
+while True:
+    id_pegawai = input("Masukkan ID pegawai: ")
+    if id_pegawai not in data_pegawai:
+        print("ID pegawai tidak valid. Silakan coba lagi.")
+        continue
+
+    role = data_pegawai[id_pegawai]["role"]
+    
+    if role == "pegawai":
+        susun_menu_pegawai(id_pegawai=id_pegawai)
+    elif role == "pj":
+        susun_menu_pj(id_pegawai=id_pegawai)
 
 
 if __name__ == "__main__":

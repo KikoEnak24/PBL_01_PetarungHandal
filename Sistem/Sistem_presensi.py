@@ -8,6 +8,7 @@ anggota = {
     "004": {"nama" : "Fuad", "role" : "pegawai"},
     "005": {"nama" : "Riza", "role" : "pegawai"},
     "006": {"nama" : "Abidzar", "role" : "pegawai"},
+    "007": {"nama" : "Adit", "role" : "pegawai"},
 }
 data_presensi = []
 
