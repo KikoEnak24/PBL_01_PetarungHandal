@@ -1,61 +1,121 @@
-# WS06 — Success Metrics & Component Mapping
+WORKBOOK: LEMBAR KERJA MAHASISWA WS06
+Success Metrics (BPI/DMAIC) & Pemetaan Komponen SI Awal
+Mata Kuliah: Konsep Sistem Informasi (KSI)
+Kerangka Kerja: Project-Based Learning (PBL) Level 1
+Fase Learning Spine: Fase 3 — Define (Minggu 4)
+Sub-CPMK / SFIA: S-01.1 (Intermediate - Problem Framing) & S-03.1 (Intermediate - Pemetaan SI) | SFIA BUSA L1, METR L2
+Keterkaitan Deliverable: Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (TPL-02)
 
-**Nama kelompok:** Petarung Handal
 
-**Mitra:** Kafe Basabasi cabang Kragilan
+1. Identifikasi Kelompok & Rotasi Kepemimpinan
+Nama Kelompok: Petarung Handal
+Objek UMKM Mitra: Kafe Basabasi
+Phase Lead 3 (Define): Diza Gadiza El-Said
+Anggota Tim: 
+  1. Refina Ambar Melati
+  2. Keyza Nada Afifa  
+  3. Raihan Khairul Putra Pratama  
+  4. Diza Gadiza El-Said
+  5. Nayla Ayudya Putri 
 
-**Nama solusi:** Presensi Basa Basi
+2. Landasan Konseptual: Metrik BPI & Pemetaan 5 Pilar SI
+Business Process Improvement (BPI) mengukur keberhasilan perbaikan proses bisnis melalui dua dimensi utama (Rainer et al., 2014):
+Efisiensi (Efficiency): Mengukur penghematan sumber daya (doing things well), seperti efisiensi waktu siklus transaksi atau reduksi biaya operasional.
+Efektivitas (Effectiveness): Mengukur pencapaian kualitas/tujuan (doing the right things), seperti akurasi data stok, penurunan angka selisih kasir, dan kepuasan pelanggan.
+Model 5 Pilar SI O'Brien: Solusi sistem informasi dipetakan ke dalam pilar People, Hardware, Software, Data, dan Network (Marakas & O'Brien, 2013).
 
-**Phase Lead:** Diza Gadiza El-Said
 
-**Status:** Draf rancangan. Baseline yang belum tersedia ditulis belum diukur; target merupakan usulan untuk dibahas dengan PJ cabang.
+3. Workspace A: Matrik Metrik Keberhasilan Bisnis (DMAIC Six Sigma)
 
-## Tujuan
+Dimensi Metrik 
+    Efisiensi (Waktu)
+Parameter Kinerja
+    Durasi pelayanan transaksi per pelanggan
+Kondisi Baseline (As-Is)
+    102 detik / 1 menit 42 detik
+Target Solusi (To-Be)
+    < 50 detik / pelanggan
+Metode Pengukuran
+    Stopwatch sampel 10 transaksi
 
-Menentukan ukuran keberhasilan sistem Presensi Basa Basi dan memetakan komponen sistem yang membantu pegawai mencatat kehadiran serta membantu PJ cabang memeriksa bukti dan membuat rekap.
+Dimensi Metrik 
+    Efisiensi (Waktu)
+Parameter Kinerja
+    Durasi rekapitulasi harian pemilik
+Kondisi Baseline (As-Is)
+    15-20 menit
+Target Solusi (To-Be)
+    <10 menit/malam
+Metode Pengukuran
+    Wawancara
 
-## 1. Success Metrics
+Dimensi Metrik 
+    Efektivitas (Akurasi)
+Parameter Kinerja
+    Tingkat selisih pencatatan stok barang
+Kondisi Baseline (As-Is)
+    Setiap 2 hari sekali (pada tanggal genap)
+Target Solusi (To-Be)
+    Akurasi pencatatan stok mencapai 98%
+Metode Pengukuran
+    Wawancara
 
-| Metrik | Nilai Awal / Baseline | Target Usulan | Cara Mengukur |
-|---|---|---|---|
-| **Kelengkapan bukti presensi** | Persentase kelengkapan bukti pada proses lama belum diukur. | 100% pengajuan yang berhasil disimpan memiliki identitas pegawai, foto langsung, koordinat GPS, waktu server, dan status pemeriksaan. | Memeriksa kelengkapan setiap catatan hasil pengujian. Persentase dihitung dari jumlah catatan lengkap dibagi seluruh catatan yang berhasil disimpan. |
-| **Ketepatan aturan validasi lokasi** | Mekanisme pemeriksaan lokasi pada proses lama perlu dikonfirmasi. | Semua skenario pengujian di dalam dan di luar radius menghasilkan keputusan sesuai aturan. GPS yang tidak tersedia tidak menghasilkan pengajuan berhasil. | Menguji koordinat di dalam, tepat pada batas, dan di luar radius, serta kondisi GPS tidak tersedia. Membandingkan hasil aktual dengan hasil yang diharapkan. |
-| **Waktu penyusunan rekap kehadiran** | Durasi rekap presensi harian dan bulanan belum diukur. | Rekap dapat ditampilkan dan disiapkan untuk dicetak dalam waktu ≤5 menit sejak periode dipilih. | Mencatat waktu dari pemilihan periode sampai rekap siap dicetak, beserta jumlah pegawai dan catatan yang digunakan. Pengujian harian dan bulanan dilakukan terpisah. |
+Dimensi Metrik 
+    Kepuasan pelanggan(kualitas)
+Parameter Kinerja
+    Tingkat kesalahan pesanan
+Kondisi Baseline (As-Is)
+    1-3 kali/minggu
+Target Solusi (To-Be)
+    0-1 kali/minggu
+Metode Pengukuran
+    Uji coba langsung
 
-**Catatan:** Target tersebut perlu dibahas dengan PJ cabang. Radius ditentukan setelah pengujian GPS di lokasi kafe. Persentase penghematan waktu belum dapat dihitung sebelum baseline presensi tersedia.
+4. Workspace B: Pemetaan Arsitektur 5 Pilar SI Solusi Awal
+┌────────────────────────────────────────────┐
+│                      PETA 5 PILAR SISTEM INFORMASI                      │
+ ────────────────────────────────────────────
+│ 1. PEOPLE RESOURCES (Pengguna & Spesialis)                              │
+│    • Pengguna Akhir: Kasir / staf operasional │
+│    • Pengelola Data: Penanggung jawab cabang kafe │
+────────────────────────────────────────────
+│ 2. HARDWARE RESOURCES (Perangkat Mesin & Media)                         │
+│    • Perangkat Fisik Input: Tablet (menggunakan aplikasi kasir) │
+│    • Perangkat Fisik Output: Printer thermal  │
+├────────────────────────────────────────────
+│ 3. SOFTWARE RESOURCES (Aplikasi & Prosedur Operational)                 │
+│   • Aplikasi Program: Microsoft Excel dan aplikasi ESB Order │
+│ • Prosedur Pengguna: Kasir menginput pesanan dan menerima pembayaran pelanggan  │
+────────────────────────────────────────────
+│ 4. DATA RESOURCES (Struktur Data & Basis Data)                          │
+│    • Data Transaksi: Riwayat Penjualan, rekapitulasi pesanan dan data transaksi         pembayaran │
+│    • Data Produk/Stok: Daftar menu dan data sisa stok bahan baku │
+├────────────────────────────────────────────
+│ 5. NETWORK RESOURCES (Jaringan Communication & Media)                   │
+│    • Konektivitas: Menggunakan jaringan Wi-Fi, CCTV
+└────────────────────────────────────────────┘
 
-## 2. Peta Komponen Sistem Informasi
 
-| Komponen | Rancangan Sistem |
-|---|---|
-| **User** | Pegawai mengajukan presensi. PJ cabang memeriksa bukti, menangani klarifikasi, serta melihat dan mencetak rekap. |
-| **Input** | Akun pegawai, foto selfie langsung dari kamera, koordinat GPS, konfigurasi lokasi dan radius kafe, hasil pemeriksaan PJ, serta periode rekap. |
-| **Proses** | Memvalidasi akun, memeriksa kelengkapan foto dan lokasi, menghitung jarak terhadap lokasi kafe, mencatat waktu server, menyimpan pengajuan, memeriksa bukti, dan menyusun rekap. |
-| **Output** | Konfirmasi pengajuan tersimpan atau pesan kegagalan, status pemeriksaan presensi, catatan klarifikasi, serta rekap kehadiran harian dan bulanan. |
-| **Data/Penyimpanan** | Data pegawai, konfigurasi lokasi kafe, foto dan koordinat pengajuan, waktu server, status pemeriksaan, serta riwayat pemeriksaan dan klarifikasi. |
+5. Workspace C: Lembar Persetujuan Formal Mitra (Sign-Off)
+Dengan ini, pemilik / manajer UMKM mitra menyatakan setuju atas rumusan kebutuhan fungsional, target metrik keberhasilan, dan batas cakupan sistem yang dirancang oleh tim mahasiswa.
 
-Alur hubungan komponennya:
 
-**Pegawai → foto dan GPS → validasi sistem → penyimpanan pengajuan → pemeriksaan PJ → rekap kehadiran.**
 
-## 3. Keterkaitan dengan D2
+Nama UMKM Mitra: Kafe Basabasi
+Nama Pemilik / Pengelola: Mas Jaka / Penanggung Jawab Kafe Basabasi cabang kragilan
+Tanggal Persetujuan: 11 November 2026
 
-Peta komponen menjadi dasar penyusunan IPO, flowchart, pseudocode, dan rancangan penyimpanan pada D2. Success metrics menjadi acuan untuk menguji kelengkapan bukti, aturan validasi lokasi, dan waktu penyusunan rekap.
+Tanda Tangan Persetujuan Mitra:
 
-## 4. Refleksi — Draf Jawaban Tim
 
-**Metrik mana yang paling dapat diukur dari data nyata?**
+6. Verifikasi Integritas AI (TPL-07) & Pengesahan
+Penggunaan AI Co-pilot:
+Apakah tim menggunakan AI untuk membantu merumuskan metrik BPI / diagram 5 pilar SI? [ ] Ya  [ ] Tidak
+(Jika Ya, wajib melampirkan formulir TPL-07: AI Usage Disclosure & Verification Note).
 
-Kelengkapan bukti presensi paling mudah diukur karena setiap catatan dapat diperiksa langsung. Kami dapat menghitung berapa catatan yang memiliki identitas pegawai, foto, GPS, waktu server, dan status pemeriksaan. Pengukuran waktu rekap juga dapat dilakukan, tetapi baseline proses lama perlu dikumpulkan terlebih dahulu.
+Tanda Tangan Tim & Pengesahan Dosen:
 
-**Bagian mana dari komponen SI yang paling sulit dipetakan?**
 
-Bagian yang paling sulit adalah hubungan antara validasi lokasi otomatis dan pemeriksaan bukti oleh PJ cabang. Lokasi yang memenuhi radius belum berarti seluruh bukti kehadiran sudah sesuai. Karena itu, pengajuan yang lolos validasi sistem tetap berstatus Menunggu Verifikasi sampai diperiksa oleh PJ cabang.
 
-## 5. Checklist
-
-- [x] Tiga usulan success metrics disusun.
-- [ ] Baseline presensi dikumpulkan dan dicatat.
-- [x] Draf peta komponen sistem disusun.
-- [ ] Target dan aturan lokasi disepakati dengan PJ cabang.
-- [ ] Hasil yang disepakati dimasukkan ke D2.
+Phase Lead 3: Diza Gadiza El-Said (Tanggal: 5 November 2026)
+Dosen Coach:  Imam Azhari, S.Si., M.Cs. (Tanggal: __________)  [ ] Approved
