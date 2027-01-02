@@ -1,1 +1,5 @@
-id,nama,hadir,role,tanggal,jam
+id,nama,shift,status,role,tanggal,jam
+1,Hilman,Shift 4,Telat,Pegawai,29-12-2026,23:17:25
+2,Taufik,Shift 2,Hadir,Pegawai,30-12-2026,01:03:47
+3,Fuad,Shift 4,Telat,Pegawai,30-12-2026,01:10:42
+4,Abidzar,Shift 3,Telat,Pegawai,30-12-2026,01:11:04
